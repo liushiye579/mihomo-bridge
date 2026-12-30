@@ -15,7 +15,7 @@ set -euo pipefail
 ROOT="${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 APK="${APK:-/opt/apktools/sbin/apk.static}"
 OUT="${OUT:-$ROOT/build/apk}"
-HOMEPAGE="${HOMEPAGE:-https://github.com/OWNER/mihomo-bridge}"
+HOMEPAGE="${HOMEPAGE:-https://github.com/2389006038/mihomo-bridge}"
 MAINTAINER="${MAINTAINER:-mihomo-bridge}"
 VERSION="0.1.1"
 
