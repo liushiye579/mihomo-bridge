@@ -1,0 +1,9 @@
+openclash.config=openclash
+openclash.config.config_path='/etc/openclash/config/test_sub.yaml'
+openclash.config.cn_port='19090'
+openclash.config.dashboard_password='testsecret'
+openclash.@config_subscribe[0]=config_subscribe
+openclash.@config_subscribe[0].name='test_sub'
+openclash.@config_subscribe[0].address='http://127.0.0.1:19091/sub'
+openclash.@config_subscribe[0].sub_ua='clash-verge/v2.4.5'
+openclash.@config_subscribe[0].sub_convert='0'

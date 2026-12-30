@@ -1,0 +1,1333 @@
+---
+mixed-port: 7893
+allow-lan: true
+mode: rule
+log-level: info
+external-controller: 0.0.0.0:9090
+dns:
+  enable: true
+  ipv6: false
+  default-nameserver:
+  - 119.29.29.29
+  - 223.5.5.5
+  fake-ip-range: 198.18.0.1/16
+  use-hosts: true
+  proxy-server-nameserver:
+  - https://doh.pub/dns-query
+  - 119.29.29.29
+  - https://dns.alidns.com/dns-query
+  - 223.5.5.5
+  nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  - 223.5.5.5
+  - 119.29.29.29
+  enhanced-mode: fake-ip
+  listen: 0.0.0.0:7874
+  respect-rules: false
+proxies:
+- name: 剩余流量：144.24 GB
+  type: vless
+  server: sg03.ea9c2ab8-b920-4e14-a158-f1c21c866378.genshinimpact.cyou
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: fastcdn.hoyoverse.com
+  reality-opts:
+    public-key: 6tZ4-sKZoUDDkjCPqpsJlWWo8Q5eW7IXuZUuUPPh2h8
+    short-id: "9cd7cae9"
+- name: 距离下次重置剩余：2 天
+  type: vless
+  server: sg03.ea9c2ab8-b920-4e14-a158-f1c21c866378.genshinimpact.cyou
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: fastcdn.hoyoverse.com
+  reality-opts:
+    public-key: 6tZ4-sKZoUDDkjCPqpsJlWWo8Q5eW7IXuZUuUPPh2h8
+    short-id: "9cd7cae9"
+- name: 套餐到期：2027-03-26
+  type: vless
+  server: sg03.ea9c2ab8-b920-4e14-a158-f1c21c866378.genshinimpact.cyou
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: fastcdn.hoyoverse.com
+  reality-opts:
+    public-key: 6tZ4-sKZoUDDkjCPqpsJlWWo8Q5eW7IXuZUuUPPh2h8
+    short-id: "9cd7cae9"
+- name: 官网 小黑子.xyz chicken.fufufu.sbs 群组 t.me/nekoport
+  type: vless
+  server: sg03.ea9c2ab8-b920-4e14-a158-f1c21c866378.genshinimpact.cyou
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: fastcdn.hoyoverse.com
+  reality-opts:
+    public-key: 6tZ4-sKZoUDDkjCPqpsJlWWo8Q5eW7IXuZUuUPPh2h8
+    short-id: "9cd7cae9"
+- name: "\U0001F1F8\U0001F1EC 狮城沙嗲串 | DDNSv4"
+  type: vless
+  server: sg03.ea9c2ab8-b920-4e14-a158-f1c21c866378.genshinimpact.cyou
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: fastcdn.hoyoverse.com
+  reality-opts:
+    public-key: 6tZ4-sKZoUDDkjCPqpsJlWWo8Q5eW7IXuZUuUPPh2h8
+    short-id: "9cd7cae9"
+- name: "\U0001F1F8\U0001F1EC 狮城沙嗲串 | DDNSv6"
+  type: vless
+  server: sg03-v6.ea9c2ab8-b920-4e14-a158-f1c21c866378.genshinimpact.cyou
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: fastcdn.hoyoverse.com
+  reality-opts:
+    public-key: 6tZ4-sKZoUDDkjCPqpsJlWWo8Q5eW7IXuZUuUPPh2h8
+    short-id: "9cd7cae9"
+- name: "\U0001F1F8\U0001F1EC 狮城沙嗲串 | IPv4"
+  type: vless
+  server: 18.140.117.109
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: fastcdn.hoyoverse.com
+  reality-opts:
+    public-key: 6tZ4-sKZoUDDkjCPqpsJlWWo8Q5eW7IXuZUuUPPh2h8
+    short-id: "9cd7cae9"
+- name: "\U0001F1F8\U0001F1EC 狮城沙嗲串 | IPv6"
+  type: vless
+  server: 2406:da18:104f:6e00:a657:9f9c:331a:5b7e
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: fastcdn.hoyoverse.com
+  reality-opts:
+    public-key: 6tZ4-sKZoUDDkjCPqpsJlWWo8Q5eW7IXuZUuUPPh2h8
+    short-id: "9cd7cae9"
+- name: "\U0001F1F8\U0001F1EC 狮城肉骨茶 | DDNSv4"
+  type: vless
+  server: sg01.ebf263c3-0b7e-4e71-87b9-26978dc121c4.genshinimpact.cyou
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cdn-sg01.download.pikoport.com
+- name: "\U0001F1F8\U0001F1EC 狮城肉骨茶 | DDNSv6"
+  type: vless
+  server: sg01-v6.ebf263c3-0b7e-4e71-87b9-26978dc121c4.genshinimpact.cyou
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cdn-sg01.download.pikoport.com
+- name: "\U0001F1F8\U0001F1EC 狮城肉骨茶 | IPv4"
+  type: vless
+  server: 52.221.217.207
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cdn-sg01.download.pikoport.com
+- name: "\U0001F1F8\U0001F1EC 狮城肉骨茶 | IPv6"
+  type: vless
+  server: 2406:da18:8ab:cb00:2611:1eed:5f6:63b4
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cdn-sg01.download.pikoport.com
+- name: "\U0001F1F8\U0001F1EC 狮城肉脞面 | DDNSv4"
+  type: vless
+  server: sg02.05e57c23-bae7-41a0-aeef-8e75566fc3dd.genshinimpact.cyou
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cdn-sg02.download.pikoport.com
+- name: "\U0001F1F8\U0001F1EC 狮城肉脞面 | DDNSv6"
+  type: vless
+  server: sg02-v6.05e57c23-bae7-41a0-aeef-8e75566fc3dd.genshinimpact.cyou
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cdn-sg02.download.pikoport.com
+- name: "\U0001F1F8\U0001F1EC 狮城肉脞面 | IPv4"
+  type: vless
+  server: 18.141.8.39
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cdn-sg02.download.pikoport.com
+- name: "\U0001F1F8\U0001F1EC 狮城肉脞面 | IPv6"
+  type: vless
+  server: 2406:da18:183d:2900:59b:5801:112a:84b6
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cdn-sg02.download.pikoport.com
+- name: "\U0001F1EF\U0001F1F5 日本天妇罗 | DDNSv4"
+  type: vless
+  server: jp03.73c01f37-d10a-4317-a43a-380fc51d0bc4.genshinimpact.cyou
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  servername: download-porter.hoyoverse.com
+  reality-opts:
+    public-key: upIlaFG6DWfKE8wjn_qXYqb9ohDNavC3LRayjJ4Wp1o
+    short-id: "94d3f4df"
+- name: "\U0001F1EF\U0001F1F5 日本天妇罗 | DDNSv6"
+  type: vless
+  server: jp03-v6.73c01f37-d10a-4317-a43a-380fc51d0bc4.genshinimpact.cyou
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  servername: download-porter.hoyoverse.com
+  reality-opts:
+    public-key: upIlaFG6DWfKE8wjn_qXYqb9ohDNavC3LRayjJ4Wp1o
+    short-id: "94d3f4df"
+- name: "\U0001F1EF\U0001F1F5 日本天妇罗 | IPv4"
+  type: vless
+  server: 103.4.15.155
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  servername: download-porter.hoyoverse.com
+  reality-opts:
+    public-key: upIlaFG6DWfKE8wjn_qXYqb9ohDNavC3LRayjJ4Wp1o
+    short-id: "94d3f4df"
+- name: "\U0001F1EF\U0001F1F5 日本天妇罗 | IPv6"
+  type: vless
+  server: 2406:da14:4cc:cd00:5dbd:5592:855a:ecf3
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  servername: download-porter.hoyoverse.com
+  reality-opts:
+    public-key: upIlaFG6DWfKE8wjn_qXYqb9ohDNavC3LRayjJ4Wp1o
+    short-id: "94d3f4df"
+- name: "\U0001F1EF\U0001F1F5 日本关东煮 | DDNSv4"
+  type: vless
+  server: jp01.5392a812-9a56-456f-b89a-9e5b4208168a.genshinimpact.cyou
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  servername: cdn-jp01.download.pikoport.com
+- name: "\U0001F1EF\U0001F1F5 日本关东煮 | DDNSv6"
+  type: vless
+  server: jp01-v6.5392a812-9a56-456f-b89a-9e5b4208168a.genshinimpact.cyou
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  servername: cdn-jp01.download.pikoport.com
+- name: "\U0001F1EF\U0001F1F5 日本关东煮 | IPv4"
+  type: vless
+  server: 13.230.41.151
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  servername: cdn-jp01.download.pikoport.com
+- name: "\U0001F1EF\U0001F1F5 日本关东煮 | IPv6"
+  type: vless
+  server: 2406:da14:a37:3600:6867:39dd:e0a4:79a7
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  servername: cdn-jp01.download.pikoport.com
+- name: "\U0001F1EF\U0001F1F5 日本章鱼烧 | DDNSv4"
+  type: vless
+  server: jp02.cbd12403-7946-4bbc-8127-2d9e5f1d50bc.genshinimpact.cyou
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: cdn-jp02.download.pikoport.com
+- name: "\U0001F1EF\U0001F1F5 日本章鱼烧 | DDNSv6"
+  type: vless
+  server: jp02-v6.cbd12403-7946-4bbc-8127-2d9e5f1d50bc.genshinimpact.cyou
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: cdn-jp02.download.pikoport.com
+- name: "\U0001F1EF\U0001F1F5 日本章鱼烧 | IPv4"
+  type: vless
+  server: 3.112.46.154
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: cdn-jp02.download.pikoport.com
+- name: "\U0001F1EF\U0001F1F5 日本章鱼烧 | IPv6"
+  type: vless
+  server: 2406:da14:1905:ec00:a7c0:1729:2ad6:9c17
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: cdn-jp02.download.pikoport.com
+- name: "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | DDNSv4"
+  type: vless
+  server: hk02.60fe0e16-d68d-445f-8591-7c305fadf60b.genshinimpact.cyou
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: cdn-hk02.download.pikoport.com
+- name: "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | DDNSv6"
+  type: vless
+  server: hk02-v6.60fe0e16-d68d-445f-8591-7c305fadf60b.genshinimpact.cyou
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: cdn-hk02.download.pikoport.com
+- name: "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | IPv4"
+  type: vless
+  server: 16.106.9.123
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: cdn-hk02.download.pikoport.com
+- name: "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | IPv6"
+  type: vless
+  server: 2406:da1e:d3c:bc00:4a8a:25f2:35e:162a
+  port: 8443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: cdn-hk02.download.pikoport.com
+- name: "\U0001F1ED\U0001F1F0 香港碗仔翅"
+  type: vless
+  server: 8f075ed5.alidns-3.com
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: ''
+  client-fingerprint: safari
+  servername: ak.chinaeastern.lol
+  network: ws
+  ws-opts:
+    path: "/e8686e70-8e5d-4005-b6f5-a75ea324e276"
+    headers:
+      Host: ak.chinaeastern.lol
+      User-Agent: DingTalk/54318050 CFNetwork/3826.600.41 Darwin/24.6.0
+- name: "\U0001F1ED\U0001F1F0 香港碗仔翅 | IP"
+  type: vless
+  server: 172.64.145.105
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: ''
+  client-fingerprint: safari
+  servername: ak.chinaeastern.lol
+  network: ws
+  ws-opts:
+    path: "/e8686e70-8e5d-4005-b6f5-a75ea324e276"
+    headers:
+      Host: ak.chinaeastern.lol
+      User-Agent: DingTalk/54318050 CFNetwork/3826.600.41 Darwin/24.6.0
+- name: "\U0001F1FA\U0001F1F8 美国龙虾卷 | DDNSv4"
+  type: vless
+  server: us01.d168f27a-5efc-4699-891d-eda6ea40be1d.genshinimpact.cyou
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: download.windowsupdate.com
+  reality-opts:
+    public-key: eN-hpk_h3mbxeGOfINunn7Ij_nsfFkgja3w5breOygg
+    short-id: "296d5815"
+- name: "\U0001F1FA\U0001F1F8 美国龙虾卷 | DDNSv6"
+  type: vless
+  server: us01-v6.d168f27a-5efc-4699-891d-eda6ea40be1d.genshinimpact.cyou
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: download.windowsupdate.com
+  reality-opts:
+    public-key: eN-hpk_h3mbxeGOfINunn7Ij_nsfFkgja3w5breOygg
+    short-id: "296d5815"
+- name: "\U0001F1FA\U0001F1F8 美国龙虾卷 | IPv4"
+  type: vless
+  server: 148.135.105.206
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: download.windowsupdate.com
+  reality-opts:
+    public-key: eN-hpk_h3mbxeGOfINunn7Ij_nsfFkgja3w5breOygg
+    short-id: "296d5815"
+- name: "\U0001F1FA\U0001F1F8 美国龙虾卷 | IPv6"
+  type: vless
+  server: 2607:f130:0:113::8e
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: download.windowsupdate.com
+  reality-opts:
+    public-key: eN-hpk_h3mbxeGOfINunn7Ij_nsfFkgja3w5breOygg
+    short-id: "296d5815"
+- name: "\U0001F1FA\U0001F1F8 美国奶油派 | DDNSv4"
+  type: vless
+  server: us02.4b214271-fd51-4e6b-9303-fe6e915f406d.genshinimpact.cyou
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.bing.com
+  reality-opts:
+    public-key: bKG1vbvrxm4NfSqBx-0Co84M_uLLEEftv2Ql8G7rjhM
+    short-id: "157eb31c"
+- name: "\U0001F1FA\U0001F1F8 美国奶油派 | DDNSv6"
+  type: vless
+  server: us02-v6.4b214271-fd51-4e6b-9303-fe6e915f406d.genshinimpact.cyou
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.bing.com
+  reality-opts:
+    public-key: bKG1vbvrxm4NfSqBx-0Co84M_uLLEEftv2Ql8G7rjhM
+    short-id: "157eb31c"
+- name: "\U0001F1FA\U0001F1F8 美国奶油派 | IPv4"
+  type: vless
+  server: 148.135.105.211
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.bing.com
+  reality-opts:
+    public-key: bKG1vbvrxm4NfSqBx-0Co84M_uLLEEftv2Ql8G7rjhM
+    short-id: "157eb31c"
+- name: "\U0001F1FA\U0001F1F8 美国奶油派 | IPv6"
+  type: vless
+  server: 2607:f130:0:113::91
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.bing.com
+  reality-opts:
+    public-key: bKG1vbvrxm4NfSqBx-0Co84M_uLLEEftv2Ql8G7rjhM
+    short-id: "157eb31c"
+- name: "\U0001F1FA\U0001F1F8 美国冰激凌 | DDNSv4"
+  type: vless
+  server: us03.e8cdce9e-40a0-4487-8a8d-de8de7d8f3c8.genshinimpact.cyou
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: digitalassets-shop.tesla.com
+  reality-opts:
+    public-key: TC-wWnqm1nHfUrk4q8JEdhHxAEoXngklzEoDd4-qnBA
+    short-id: "5633178b"
+- name: "\U0001F1FA\U0001F1F8 美国冰激凌 | DDNSv6"
+  type: vless
+  server: us03-v6.e8cdce9e-40a0-4487-8a8d-de8de7d8f3c8.genshinimpact.cyou
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: digitalassets-shop.tesla.com
+  reality-opts:
+    public-key: TC-wWnqm1nHfUrk4q8JEdhHxAEoXngklzEoDd4-qnBA
+    short-id: "5633178b"
+- name: "\U0001F1FA\U0001F1F8 美国冰激凌 | IPv4"
+  type: vless
+  server: 148.135.105.212
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: digitalassets-shop.tesla.com
+  reality-opts:
+    public-key: TC-wWnqm1nHfUrk4q8JEdhHxAEoXngklzEoDd4-qnBA
+    short-id: "5633178b"
+- name: "\U0001F1FA\U0001F1F8 美国冰激凌 | IPv6"
+  type: vless
+  server: 2607:f130:0:113::94
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: digitalassets-shop.tesla.com
+  reality-opts:
+    public-key: TC-wWnqm1nHfUrk4q8JEdhHxAEoXngklzEoDd4-qnBA
+    short-id: "5633178b"
+- name: "\U0001F1FA\U0001F1F8 美国汉堡包 | CT CU"
+  type: vless
+  server: ctcu.alidns-1.com
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: ''
+  client-fingerprint: safari
+  servername: us1.chinapolice.lol
+  network: ws
+  ws-opts:
+    path: "/dd73283c-c37a-43b1-b514-65a9861bdd6d"
+    headers:
+      Host: us1.chinapolice.lol
+      User-Agent: DingTalk/54318050 CFNetwork/3826.600.41 Darwin/24.6.0
+- name: "\U0001F1FA\U0001F1F8 美国汉堡包 | CM"
+  type: vless
+  server: 8f075ed5.alidns-3.com
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: ''
+  client-fingerprint: safari
+  servername: us1.chinapolice.lol
+  network: ws
+  ws-opts:
+    path: "/dd73283c-c37a-43b1-b514-65a9861bdd6d"
+    headers:
+      Host: us1.chinapolice.lol
+      User-Agent: DingTalk/54318050 CFNetwork/3826.600.41 Darwin/24.6.0
+- name: "\U0001F1FA\U0001F1F8 美国汉堡包 | CT IP"
+  type: vless
+  server: 172.64.229.88
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: ''
+  client-fingerprint: safari
+  servername: us1.chinapolice.lol
+  network: ws
+  ws-opts:
+    path: "/dd73283c-c37a-43b1-b514-65a9861bdd6d"
+    headers:
+      Host: us1.chinapolice.lol
+      User-Agent: DingTalk/54318050 CFNetwork/3826.600.41 Darwin/24.6.0
+- name: "\U0001F1FA\U0001F1F8 美国苹果派 | CT CU"
+  type: vless
+  server: ctcu.alidns-1.com
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: ''
+  client-fingerprint: safari
+  servername: us9.chinapolice.lol
+  network: ws
+  ws-opts:
+    path: "/39321c28-b618-4e2e-ae9f-9509449bd612"
+    headers:
+      Host: us9.chinapolice.lol
+      User-Agent: DingTalk/54318050 CFNetwork/3826.600.41 Darwin/24.6.0
+- name: "\U0001F1FA\U0001F1F8 美国苹果派 | CM"
+  type: vless
+  server: 8f075ed5.alidns-3.com
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: ''
+  client-fingerprint: safari
+  servername: us9.chinapolice.lol
+  network: ws
+  ws-opts:
+    path: "/39321c28-b618-4e2e-ae9f-9509449bd612"
+    headers:
+      Host: us9.chinapolice.lol
+      User-Agent: DingTalk/54318050 CFNetwork/3826.600.41 Darwin/24.6.0
+- name: "\U0001F1FA\U0001F1F8 美国苹果派 | CT IP"
+  type: vless
+  server: 172.64.229.88
+  port: 443
+  uuid: 8dc92b09-78dc-423e-b925-0435fcf3dc79
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: ''
+  client-fingerprint: safari
+  servername: us9.chinapolice.lol
+  network: ws
+  ws-opts:
+    path: "/39321c28-b618-4e2e-ae9f-9509449bd612"
+    headers:
+      Host: us9.chinapolice.lol
+      User-Agent: DingTalk/54318050 CFNetwork/3826.600.41 Darwin/24.6.0
+proxy-groups:
+- name: nanoPort
+  type: select
+  proxies:
+  - 自动选择
+  - 故障转移
+  - 剩余流量：144.24 GB
+  - 距离下次重置剩余：2 天
+  - 套餐到期：2027-03-26
+  - 官网 小黑子.xyz chicken.fufufu.sbs 群组 t.me/nekoport
+  - "\U0001F1F8\U0001F1EC 狮城沙嗲串 | DDNSv4"
+  - "\U0001F1F8\U0001F1EC 狮城沙嗲串 | DDNSv6"
+  - "\U0001F1F8\U0001F1EC 狮城沙嗲串 | IPv4"
+  - "\U0001F1F8\U0001F1EC 狮城沙嗲串 | IPv6"
+  - "\U0001F1F8\U0001F1EC 狮城肉骨茶 | DDNSv4"
+  - "\U0001F1F8\U0001F1EC 狮城肉骨茶 | DDNSv6"
+  - "\U0001F1F8\U0001F1EC 狮城肉骨茶 | IPv4"
+  - "\U0001F1F8\U0001F1EC 狮城肉骨茶 | IPv6"
+  - "\U0001F1F8\U0001F1EC 狮城肉脞面 | DDNSv4"
+  - "\U0001F1F8\U0001F1EC 狮城肉脞面 | DDNSv6"
+  - "\U0001F1F8\U0001F1EC 狮城肉脞面 | IPv4"
+  - "\U0001F1F8\U0001F1EC 狮城肉脞面 | IPv6"
+  - "\U0001F1EF\U0001F1F5 日本天妇罗 | DDNSv4"
+  - "\U0001F1EF\U0001F1F5 日本天妇罗 | DDNSv6"
+  - "\U0001F1EF\U0001F1F5 日本天妇罗 | IPv4"
+  - "\U0001F1EF\U0001F1F5 日本天妇罗 | IPv6"
+  - "\U0001F1EF\U0001F1F5 日本关东煮 | DDNSv4"
+  - "\U0001F1EF\U0001F1F5 日本关东煮 | DDNSv6"
+  - "\U0001F1EF\U0001F1F5 日本关东煮 | IPv4"
+  - "\U0001F1EF\U0001F1F5 日本关东煮 | IPv6"
+  - "\U0001F1EF\U0001F1F5 日本章鱼烧 | DDNSv4"
+  - "\U0001F1EF\U0001F1F5 日本章鱼烧 | DDNSv6"
+  - "\U0001F1EF\U0001F1F5 日本章鱼烧 | IPv4"
+  - "\U0001F1EF\U0001F1F5 日本章鱼烧 | IPv6"
+  - "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | DDNSv4"
+  - "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | DDNSv6"
+  - "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | IPv4"
+  - "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | IPv6"
+  - "\U0001F1ED\U0001F1F0 香港碗仔翅"
+  - "\U0001F1ED\U0001F1F0 香港碗仔翅 | IP"
+  - "\U0001F1FA\U0001F1F8 美国龙虾卷 | DDNSv4"
+  - "\U0001F1FA\U0001F1F8 美国龙虾卷 | DDNSv6"
+  - "\U0001F1FA\U0001F1F8 美国龙虾卷 | IPv4"
+  - "\U0001F1FA\U0001F1F8 美国龙虾卷 | IPv6"
+  - "\U0001F1FA\U0001F1F8 美国奶油派 | DDNSv4"
+  - "\U0001F1FA\U0001F1F8 美国奶油派 | DDNSv6"
+  - "\U0001F1FA\U0001F1F8 美国奶油派 | IPv4"
+  - "\U0001F1FA\U0001F1F8 美国奶油派 | IPv6"
+  - "\U0001F1FA\U0001F1F8 美国冰激凌 | DDNSv4"
+  - "\U0001F1FA\U0001F1F8 美国冰激凌 | DDNSv6"
+  - "\U0001F1FA\U0001F1F8 美国冰激凌 | IPv4"
+  - "\U0001F1FA\U0001F1F8 美国冰激凌 | IPv6"
+  - "\U0001F1FA\U0001F1F8 美国汉堡包 | CT CU"
+  - "\U0001F1FA\U0001F1F8 美国汉堡包 | CM"
+  - "\U0001F1FA\U0001F1F8 美国汉堡包 | CT IP"
+  - "\U0001F1FA\U0001F1F8 美国苹果派 | CT CU"
+  - "\U0001F1FA\U0001F1F8 美国苹果派 | CM"
+  - "\U0001F1FA\U0001F1F8 美国苹果派 | CT IP"
+- name: 自动选择
+  type: url-test
+  proxies:
+  - 剩余流量：144.24 GB
+  - 距离下次重置剩余：2 天
+  - 套餐到期：2027-03-26
+  - 官网 小黑子.xyz chicken.fufufu.sbs 群组 t.me/nekoport
+  - "\U0001F1F8\U0001F1EC 狮城沙嗲串 | DDNSv4"
+  - "\U0001F1F8\U0001F1EC 狮城沙嗲串 | DDNSv6"
+  - "\U0001F1F8\U0001F1EC 狮城沙嗲串 | IPv4"
+  - "\U0001F1F8\U0001F1EC 狮城沙嗲串 | IPv6"
+  - "\U0001F1F8\U0001F1EC 狮城肉骨茶 | DDNSv4"
+  - "\U0001F1F8\U0001F1EC 狮城肉骨茶 | DDNSv6"
+  - "\U0001F1F8\U0001F1EC 狮城肉骨茶 | IPv4"
+  - "\U0001F1F8\U0001F1EC 狮城肉骨茶 | IPv6"
+  - "\U0001F1F8\U0001F1EC 狮城肉脞面 | DDNSv4"
+  - "\U0001F1F8\U0001F1EC 狮城肉脞面 | DDNSv6"
+  - "\U0001F1F8\U0001F1EC 狮城肉脞面 | IPv4"
+  - "\U0001F1F8\U0001F1EC 狮城肉脞面 | IPv6"
+  - "\U0001F1EF\U0001F1F5 日本天妇罗 | DDNSv4"
+  - "\U0001F1EF\U0001F1F5 日本天妇罗 | DDNSv6"
+  - "\U0001F1EF\U0001F1F5 日本天妇罗 | IPv4"
+  - "\U0001F1EF\U0001F1F5 日本天妇罗 | IPv6"
+  - "\U0001F1EF\U0001F1F5 日本关东煮 | DDNSv4"
+  - "\U0001F1EF\U0001F1F5 日本关东煮 | DDNSv6"
+  - "\U0001F1EF\U0001F1F5 日本关东煮 | IPv4"
+  - "\U0001F1EF\U0001F1F5 日本关东煮 | IPv6"
+  - "\U0001F1EF\U0001F1F5 日本章鱼烧 | DDNSv4"
+  - "\U0001F1EF\U0001F1F5 日本章鱼烧 | DDNSv6"
+  - "\U0001F1EF\U0001F1F5 日本章鱼烧 | IPv4"
+  - "\U0001F1EF\U0001F1F5 日本章鱼烧 | IPv6"
+  - "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | DDNSv4"
+  - "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | DDNSv6"
+  - "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | IPv4"
+  - "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | IPv6"
+  - "\U0001F1ED\U0001F1F0 香港碗仔翅"
+  - "\U0001F1ED\U0001F1F0 香港碗仔翅 | IP"
+  - "\U0001F1FA\U0001F1F8 美国龙虾卷 | DDNSv4"
+  - "\U0001F1FA\U0001F1F8 美国龙虾卷 | DDNSv6"
+  - "\U0001F1FA\U0001F1F8 美国龙虾卷 | IPv4"
+  - "\U0001F1FA\U0001F1F8 美国龙虾卷 | IPv6"
+  - "\U0001F1FA\U0001F1F8 美国奶油派 | DDNSv4"
+  - "\U0001F1FA\U0001F1F8 美国奶油派 | DDNSv6"
+  - "\U0001F1FA\U0001F1F8 美国奶油派 | IPv4"
+  - "\U0001F1FA\U0001F1F8 美国奶油派 | IPv6"
+  - "\U0001F1FA\U0001F1F8 美国冰激凌 | DDNSv4"
+  - "\U0001F1FA\U0001F1F8 美国冰激凌 | DDNSv6"
+  - "\U0001F1FA\U0001F1F8 美国冰激凌 | IPv4"
+  - "\U0001F1FA\U0001F1F8 美国冰激凌 | IPv6"
+  - "\U0001F1FA\U0001F1F8 美国汉堡包 | CT CU"
+  - "\U0001F1FA\U0001F1F8 美国汉堡包 | CM"
+  - "\U0001F1FA\U0001F1F8 美国汉堡包 | CT IP"
+  - "\U0001F1FA\U0001F1F8 美国苹果派 | CT CU"
+  - "\U0001F1FA\U0001F1F8 美国苹果派 | CM"
+  - "\U0001F1FA\U0001F1F8 美国苹果派 | CT IP"
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 100
+- name: 故障转移
+  type: fallback
+  proxies:
+  - 剩余流量：144.24 GB
+  - 距离下次重置剩余：2 天
+  - 套餐到期：2027-03-26
+  - 官网 小黑子.xyz chicken.fufufu.sbs 群组 t.me/nekoport
+  - "\U0001F1F8\U0001F1EC 狮城沙嗲串 | DDNSv4"
+  - "\U0001F1F8\U0001F1EC 狮城沙嗲串 | DDNSv6"
+  - "\U0001F1F8\U0001F1EC 狮城沙嗲串 | IPv4"
+  - "\U0001F1F8\U0001F1EC 狮城沙嗲串 | IPv6"
+  - "\U0001F1F8\U0001F1EC 狮城肉骨茶 | DDNSv4"
+  - "\U0001F1F8\U0001F1EC 狮城肉骨茶 | DDNSv6"
+  - "\U0001F1F8\U0001F1EC 狮城肉骨茶 | IPv4"
+  - "\U0001F1F8\U0001F1EC 狮城肉骨茶 | IPv6"
+  - "\U0001F1F8\U0001F1EC 狮城肉脞面 | DDNSv4"
+  - "\U0001F1F8\U0001F1EC 狮城肉脞面 | DDNSv6"
+  - "\U0001F1F8\U0001F1EC 狮城肉脞面 | IPv4"
+  - "\U0001F1F8\U0001F1EC 狮城肉脞面 | IPv6"
+  - "\U0001F1EF\U0001F1F5 日本天妇罗 | DDNSv4"
+  - "\U0001F1EF\U0001F1F5 日本天妇罗 | DDNSv6"
+  - "\U0001F1EF\U0001F1F5 日本天妇罗 | IPv4"
+  - "\U0001F1EF\U0001F1F5 日本天妇罗 | IPv6"
+  - "\U0001F1EF\U0001F1F5 日本关东煮 | DDNSv4"
+  - "\U0001F1EF\U0001F1F5 日本关东煮 | DDNSv6"
+  - "\U0001F1EF\U0001F1F5 日本关东煮 | IPv4"
+  - "\U0001F1EF\U0001F1F5 日本关东煮 | IPv6"
+  - "\U0001F1EF\U0001F1F5 日本章鱼烧 | DDNSv4"
+  - "\U0001F1EF\U0001F1F5 日本章鱼烧 | DDNSv6"
+  - "\U0001F1EF\U0001F1F5 日本章鱼烧 | IPv4"
+  - "\U0001F1EF\U0001F1F5 日本章鱼烧 | IPv6"
+  - "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | DDNSv4"
+  - "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | DDNSv6"
+  - "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | IPv4"
+  - "\U0001F1ED\U0001F1F0 香港鸡蛋仔 | IPv6"
+  - "\U0001F1ED\U0001F1F0 香港碗仔翅"
+  - "\U0001F1ED\U0001F1F0 香港碗仔翅 | IP"
+  - "\U0001F1FA\U0001F1F8 美国龙虾卷 | DDNSv4"
+  - "\U0001F1FA\U0001F1F8 美国龙虾卷 | DDNSv6"
+  - "\U0001F1FA\U0001F1F8 美国龙虾卷 | IPv4"
+  - "\U0001F1FA\U0001F1F8 美国龙虾卷 | IPv6"
+  - "\U0001F1FA\U0001F1F8 美国奶油派 | DDNSv4"
+  - "\U0001F1FA\U0001F1F8 美国奶油派 | DDNSv6"
+  - "\U0001F1FA\U0001F1F8 美国奶油派 | IPv4"
+  - "\U0001F1FA\U0001F1F8 美国奶油派 | IPv6"
+  - "\U0001F1FA\U0001F1F8 美国冰激凌 | DDNSv4"
+  - "\U0001F1FA\U0001F1F8 美国冰激凌 | DDNSv6"
+  - "\U0001F1FA\U0001F1F8 美国冰激凌 | IPv4"
+  - "\U0001F1FA\U0001F1F8 美国冰激凌 | IPv6"
+  - "\U0001F1FA\U0001F1F8 美国汉堡包 | CT CU"
+  - "\U0001F1FA\U0001F1F8 美国汉堡包 | CM"
+  - "\U0001F1FA\U0001F1F8 美国汉堡包 | CT IP"
+  - "\U0001F1FA\U0001F1F8 美国苹果派 | CT CU"
+  - "\U0001F1FA\U0001F1F8 美国苹果派 | CM"
+  - "\U0001F1FA\U0001F1F8 美国苹果派 | CT IP"
+  url: http://www.gstatic.com/generate_204
+  interval: 7200
+rules:
+- DOMAIN,sub.example.com,DIRECT
+- DOMAIN-SUFFIX,services.googleapis.cn,nanoPort
+- DOMAIN-SUFFIX,xn--ngstr-lra8j.com,nanoPort
+- DOMAIN,developer.apple.com,nanoPort
+- DOMAIN-SUFFIX,digicert.com,nanoPort
+- DOMAIN,ocsp.apple.com,nanoPort
+- DOMAIN,ocsp.comodoca.com,nanoPort
+- DOMAIN,ocsp.usertrust.com,nanoPort
+- DOMAIN,ocsp.sectigo.com,nanoPort
+- DOMAIN,ocsp.verisign.net,nanoPort
+- DOMAIN-SUFFIX,apple-dns.net,nanoPort
+- DOMAIN,testflight.apple.com,nanoPort
+- DOMAIN,sandbox.itunes.apple.com,nanoPort
+- DOMAIN,itunes.apple.com,nanoPort
+- DOMAIN-SUFFIX,apps.apple.com,nanoPort
+- DOMAIN-SUFFIX,blobstore.apple.com,nanoPort
+- DOMAIN,cvws.icloud-content.com,nanoPort
+- DOMAIN-SUFFIX,microsoft.com,nanoPort
+- DOMAIN-SUFFIX,microsoftonline.com,nanoPort
+- DOMAIN-SUFFIX,office.com,nanoPort
+- DOMAIN-SUFFIX,office365.com,nanoPort
+- DOMAIN-KEYWORD,officecdn,nanoPort
+- DOMAIN-KEYWORD,amazon,nanoPort
+- DOMAIN-KEYWORD,google,nanoPort
+- DOMAIN-KEYWORD,gmail,nanoPort
+- DOMAIN-KEYWORD,youtube,nanoPort
+- DOMAIN-KEYWORD,facebook,nanoPort
+- DOMAIN-SUFFIX,fb.me,nanoPort
+- DOMAIN-SUFFIX,fbcdn.net,nanoPort
+- DOMAIN-KEYWORD,twitter,nanoPort
+- DOMAIN-KEYWORD,instagram,nanoPort
+- DOMAIN-KEYWORD,dropbox,nanoPort
+- DOMAIN-SUFFIX,twimg.com,nanoPort
+- DOMAIN-KEYWORD,blogspot,nanoPort
+- DOMAIN-SUFFIX,youtu.be,nanoPort
+- DOMAIN-KEYWORD,whatsapp,nanoPort
+- DOMAIN-KEYWORD,admarvel,REJECT
+- DOMAIN-KEYWORD,admaster,REJECT
+- DOMAIN-KEYWORD,adsage,REJECT
+- DOMAIN-KEYWORD,adsmogo,REJECT
+- DOMAIN-KEYWORD,adsrvmedia,REJECT
+- DOMAIN-KEYWORD,adwords,REJECT
+- DOMAIN-KEYWORD,adservice,REJECT
+- DOMAIN-SUFFIX,appsflyer.com,REJECT
+- DOMAIN-KEYWORD,domob,REJECT
+- DOMAIN-SUFFIX,doubleclick.net,REJECT
+- DOMAIN-KEYWORD,duomeng,REJECT
+- DOMAIN-KEYWORD,dwtrack,REJECT
+- DOMAIN-KEYWORD,guanggao,REJECT
+- DOMAIN-KEYWORD,lianmeng,REJECT
+- DOMAIN-SUFFIX,mmstat.com,REJECT
+- DOMAIN-KEYWORD,mopub,REJECT
+- DOMAIN-KEYWORD,omgmta,REJECT
+- DOMAIN-KEYWORD,openx,REJECT
+- DOMAIN-KEYWORD,partnerad,REJECT
+- DOMAIN-KEYWORD,pingfore,REJECT
+- DOMAIN-KEYWORD,supersonicads,REJECT
+- DOMAIN-KEYWORD,uedas,REJECT
+- DOMAIN-KEYWORD,umeng,REJECT
+- DOMAIN-KEYWORD,usage,REJECT
+- DOMAIN-SUFFIX,vungle.com,REJECT
+- DOMAIN-KEYWORD,wlmonitor,REJECT
+- DOMAIN-KEYWORD,zjtoolbar,REJECT
+- DOMAIN-SUFFIX,9to5mac.com,nanoPort
+- DOMAIN-SUFFIX,abpchina.org,nanoPort
+- DOMAIN-SUFFIX,adblockplus.org,nanoPort
+- DOMAIN-SUFFIX,adobe.com,nanoPort
+- DOMAIN-SUFFIX,akamaized.net,nanoPort
+- DOMAIN-SUFFIX,alfredapp.com,nanoPort
+- DOMAIN-SUFFIX,amplitude.com,nanoPort
+- DOMAIN-SUFFIX,ampproject.org,nanoPort
+- DOMAIN-SUFFIX,android.com,nanoPort
+- DOMAIN-SUFFIX,angularjs.org,nanoPort
+- DOMAIN-SUFFIX,aolcdn.com,nanoPort
+- DOMAIN-SUFFIX,apkpure.com,nanoPort
+- DOMAIN-SUFFIX,appledaily.com,nanoPort
+- DOMAIN-SUFFIX,appshopper.com,nanoPort
+- DOMAIN-SUFFIX,appspot.com,nanoPort
+- DOMAIN-SUFFIX,arcgis.com,nanoPort
+- DOMAIN-SUFFIX,archive.org,nanoPort
+- DOMAIN-SUFFIX,armorgames.com,nanoPort
+- DOMAIN-SUFFIX,aspnetcdn.com,nanoPort
+- DOMAIN-SUFFIX,att.com,nanoPort
+- DOMAIN-SUFFIX,awsstatic.com,nanoPort
+- DOMAIN-SUFFIX,azureedge.net,nanoPort
+- DOMAIN-SUFFIX,azurewebsites.net,nanoPort
+- DOMAIN-SUFFIX,bing.com,nanoPort
+- DOMAIN-SUFFIX,bintray.com,nanoPort
+- DOMAIN-SUFFIX,bit.com,nanoPort
+- DOMAIN-SUFFIX,bit.ly,nanoPort
+- DOMAIN-SUFFIX,bitbucket.org,nanoPort
+- DOMAIN-SUFFIX,bjango.com,nanoPort
+- DOMAIN-SUFFIX,bkrtx.com,nanoPort
+- DOMAIN-SUFFIX,blog.com,nanoPort
+- DOMAIN-SUFFIX,blogcdn.com,nanoPort
+- DOMAIN-SUFFIX,blogger.com,nanoPort
+- DOMAIN-SUFFIX,blogsmithmedia.com,nanoPort
+- DOMAIN-SUFFIX,blogspot.com,nanoPort
+- DOMAIN-SUFFIX,blogspot.hk,nanoPort
+- DOMAIN-SUFFIX,bloomberg.com,nanoPort
+- DOMAIN-SUFFIX,box.com,nanoPort
+- DOMAIN-SUFFIX,box.net,nanoPort
+- DOMAIN-SUFFIX,cachefly.net,nanoPort
+- DOMAIN-SUFFIX,chromium.org,nanoPort
+- DOMAIN-SUFFIX,cl.ly,nanoPort
+- DOMAIN-SUFFIX,cloudflare.com,nanoPort
+- DOMAIN-SUFFIX,cloudfront.net,nanoPort
+- DOMAIN-SUFFIX,cloudmagic.com,nanoPort
+- DOMAIN-SUFFIX,cmail19.com,nanoPort
+- DOMAIN-SUFFIX,cnet.com,nanoPort
+- DOMAIN-SUFFIX,cocoapods.org,nanoPort
+- DOMAIN-SUFFIX,comodoca.com,nanoPort
+- DOMAIN-SUFFIX,crashlytics.com,nanoPort
+- DOMAIN-SUFFIX,culturedcode.com,nanoPort
+- DOMAIN-SUFFIX,d.pr,nanoPort
+- DOMAIN-SUFFIX,danilo.to,nanoPort
+- DOMAIN-SUFFIX,dayone.me,nanoPort
+- DOMAIN-SUFFIX,db.tt,nanoPort
+- DOMAIN-SUFFIX,deskconnect.com,nanoPort
+- DOMAIN-SUFFIX,disq.us,nanoPort
+- DOMAIN-SUFFIX,disqus.com,nanoPort
+- DOMAIN-SUFFIX,disquscdn.com,nanoPort
+- DOMAIN-SUFFIX,dnsimple.com,nanoPort
+- DOMAIN-SUFFIX,docker.com,nanoPort
+- DOMAIN-SUFFIX,dribbble.com,nanoPort
+- DOMAIN-SUFFIX,droplr.com,nanoPort
+- DOMAIN-SUFFIX,duckduckgo.com,nanoPort
+- DOMAIN-SUFFIX,dueapp.com,nanoPort
+- DOMAIN-SUFFIX,dytt8.net,nanoPort
+- DOMAIN-SUFFIX,edgecastcdn.net,nanoPort
+- DOMAIN-SUFFIX,edgekey.net,nanoPort
+- DOMAIN-SUFFIX,edgesuite.net,nanoPort
+- DOMAIN-SUFFIX,engadget.com,nanoPort
+- DOMAIN-SUFFIX,entrust.net,nanoPort
+- DOMAIN-SUFFIX,eurekavpt.com,nanoPort
+- DOMAIN-SUFFIX,evernote.com,nanoPort
+- DOMAIN-SUFFIX,fabric.io,nanoPort
+- DOMAIN-SUFFIX,fast.com,nanoPort
+- DOMAIN-SUFFIX,fastly.net,nanoPort
+- DOMAIN-SUFFIX,fc2.com,nanoPort
+- DOMAIN-SUFFIX,feedburner.com,nanoPort
+- DOMAIN-SUFFIX,feedly.com,nanoPort
+- DOMAIN-SUFFIX,feedsportal.com,nanoPort
+- DOMAIN-SUFFIX,fiftythree.com,nanoPort
+- DOMAIN-SUFFIX,firebaseio.com,nanoPort
+- DOMAIN-SUFFIX,flexibits.com,nanoPort
+- DOMAIN-SUFFIX,flickr.com,nanoPort
+- DOMAIN-SUFFIX,flipboard.com,nanoPort
+- DOMAIN-SUFFIX,g.co,nanoPort
+- DOMAIN-SUFFIX,gabia.net,nanoPort
+- DOMAIN-SUFFIX,geni.us,nanoPort
+- DOMAIN-SUFFIX,gfx.ms,nanoPort
+- DOMAIN-SUFFIX,ggpht.com,nanoPort
+- DOMAIN-SUFFIX,ghostnoteapp.com,nanoPort
+- DOMAIN-SUFFIX,git.io,nanoPort
+- DOMAIN-KEYWORD,github,nanoPort
+- DOMAIN-SUFFIX,globalsign.com,nanoPort
+- DOMAIN-SUFFIX,gmodules.com,nanoPort
+- DOMAIN-SUFFIX,godaddy.com,nanoPort
+- DOMAIN-SUFFIX,golang.org,nanoPort
+- DOMAIN-SUFFIX,gongm.in,nanoPort
+- DOMAIN-SUFFIX,goo.gl,nanoPort
+- DOMAIN-SUFFIX,goodreaders.com,nanoPort
+- DOMAIN-SUFFIX,goodreads.com,nanoPort
+- DOMAIN-SUFFIX,gravatar.com,nanoPort
+- DOMAIN-SUFFIX,gstatic.com,nanoPort
+- DOMAIN-SUFFIX,gvt0.com,nanoPort
+- DOMAIN-SUFFIX,hockeyapp.net,nanoPort
+- DOMAIN-SUFFIX,hotmail.com,nanoPort
+- DOMAIN-SUFFIX,icons8.com,nanoPort
+- DOMAIN-SUFFIX,ifixit.com,nanoPort
+- DOMAIN-SUFFIX,ift.tt,nanoPort
+- DOMAIN-SUFFIX,ifttt.com,nanoPort
+- DOMAIN-SUFFIX,iherb.com,nanoPort
+- DOMAIN-SUFFIX,imageshack.us,nanoPort
+- DOMAIN-SUFFIX,img.ly,nanoPort
+- DOMAIN-SUFFIX,imgur.com,nanoPort
+- DOMAIN-SUFFIX,imore.com,nanoPort
+- DOMAIN-SUFFIX,instapaper.com,nanoPort
+- DOMAIN-SUFFIX,ipn.li,nanoPort
+- DOMAIN-SUFFIX,is.gd,nanoPort
+- DOMAIN-SUFFIX,issuu.com,nanoPort
+- DOMAIN-SUFFIX,itgonglun.com,nanoPort
+- DOMAIN-SUFFIX,itun.es,nanoPort
+- DOMAIN-SUFFIX,ixquick.com,nanoPort
+- DOMAIN-SUFFIX,j.mp,nanoPort
+- DOMAIN-SUFFIX,js.revsci.net,nanoPort
+- DOMAIN-SUFFIX,jshint.com,nanoPort
+- DOMAIN-SUFFIX,jtvnw.net,nanoPort
+- DOMAIN-SUFFIX,justgetflux.com,nanoPort
+- DOMAIN-SUFFIX,kat.cr,nanoPort
+- DOMAIN-SUFFIX,klip.me,nanoPort
+- DOMAIN-SUFFIX,libsyn.com,nanoPort
+- DOMAIN-SUFFIX,linkedin.com,nanoPort
+- DOMAIN-SUFFIX,line-apps.com,nanoPort
+- DOMAIN-SUFFIX,linode.com,nanoPort
+- DOMAIN-SUFFIX,lithium.com,nanoPort
+- DOMAIN-SUFFIX,littlehj.com,nanoPort
+- DOMAIN-SUFFIX,live.com,nanoPort
+- DOMAIN-SUFFIX,live.net,nanoPort
+- DOMAIN-SUFFIX,livefilestore.com,nanoPort
+- DOMAIN-SUFFIX,llnwd.net,nanoPort
+- DOMAIN-SUFFIX,macid.co,nanoPort
+- DOMAIN-SUFFIX,macromedia.com,nanoPort
+- DOMAIN-SUFFIX,macrumors.com,nanoPort
+- DOMAIN-SUFFIX,mashable.com,nanoPort
+- DOMAIN-SUFFIX,mathjax.org,nanoPort
+- DOMAIN-SUFFIX,medium.com,nanoPort
+- DOMAIN-SUFFIX,mega.co.nz,nanoPort
+- DOMAIN-SUFFIX,mega.nz,nanoPort
+- DOMAIN-SUFFIX,megaupload.com,nanoPort
+- DOMAIN-SUFFIX,microsofttranslator.com,nanoPort
+- DOMAIN-SUFFIX,mindnode.com,nanoPort
+- DOMAIN-SUFFIX,mobile01.com,nanoPort
+- DOMAIN-SUFFIX,modmyi.com,nanoPort
+- DOMAIN-SUFFIX,msedge.net,nanoPort
+- DOMAIN-SUFFIX,myfontastic.com,nanoPort
+- DOMAIN-SUFFIX,name.com,nanoPort
+- DOMAIN-SUFFIX,nextmedia.com,nanoPort
+- DOMAIN-SUFFIX,nsstatic.net,nanoPort
+- DOMAIN-SUFFIX,nssurge.com,nanoPort
+- DOMAIN-SUFFIX,nyt.com,nanoPort
+- DOMAIN-SUFFIX,nytimes.com,nanoPort
+- DOMAIN-SUFFIX,omnigroup.com,nanoPort
+- DOMAIN-SUFFIX,onedrive.com,nanoPort
+- DOMAIN-SUFFIX,onenote.com,nanoPort
+- DOMAIN-SUFFIX,ooyala.com,nanoPort
+- DOMAIN-SUFFIX,openvpn.net,nanoPort
+- DOMAIN-SUFFIX,openwrt.org,nanoPort
+- DOMAIN-SUFFIX,orkut.com,nanoPort
+- DOMAIN-SUFFIX,osxdaily.com,nanoPort
+- DOMAIN-SUFFIX,outlook.com,nanoPort
+- DOMAIN-SUFFIX,ow.ly,nanoPort
+- DOMAIN-SUFFIX,paddleapi.com,nanoPort
+- DOMAIN-SUFFIX,parallels.com,nanoPort
+- DOMAIN-SUFFIX,parse.com,nanoPort
+- DOMAIN-SUFFIX,pdfexpert.com,nanoPort
+- DOMAIN-SUFFIX,periscope.tv,nanoPort
+- DOMAIN-SUFFIX,pinboard.in,nanoPort
+- DOMAIN-SUFFIX,pinterest.com,nanoPort
+- DOMAIN-SUFFIX,pixelmator.com,nanoPort
+- DOMAIN-SUFFIX,pixiv.net,nanoPort
+- DOMAIN-SUFFIX,playpcesor.com,nanoPort
+- DOMAIN-SUFFIX,playstation.com,nanoPort
+- DOMAIN-SUFFIX,playstation.com.hk,nanoPort
+- DOMAIN-SUFFIX,playstation.net,nanoPort
+- DOMAIN-SUFFIX,playstationnetwork.com,nanoPort
+- DOMAIN-SUFFIX,pushwoosh.com,nanoPort
+- DOMAIN-SUFFIX,rime.im,nanoPort
+- DOMAIN-SUFFIX,servebom.com,nanoPort
+- DOMAIN-SUFFIX,sfx.ms,nanoPort
+- DOMAIN-SUFFIX,shadowsocks.org,nanoPort
+- DOMAIN-SUFFIX,sharethis.com,nanoPort
+- DOMAIN-SUFFIX,shazam.com,nanoPort
+- DOMAIN-SUFFIX,skype.com,nanoPort
+- DOMAIN-SUFFIX,smartdnsnanoPort.com,nanoPort
+- DOMAIN-SUFFIX,smartmailcloud.com,nanoPort
+- DOMAIN-SUFFIX,sndcdn.com,nanoPort
+- DOMAIN-SUFFIX,sony.com,nanoPort
+- DOMAIN-SUFFIX,soundcloud.com,nanoPort
+- DOMAIN-SUFFIX,sourceforge.net,nanoPort
+- DOMAIN-SUFFIX,spotify.com,nanoPort
+- DOMAIN-SUFFIX,squarespace.com,nanoPort
+- DOMAIN-SUFFIX,sstatic.net,nanoPort
+- DOMAIN-SUFFIX,st.luluku.pw,nanoPort
+- DOMAIN-SUFFIX,stackoverflow.com,nanoPort
+- DOMAIN-SUFFIX,startpage.com,nanoPort
+- DOMAIN-SUFFIX,staticflickr.com,nanoPort
+- DOMAIN-SUFFIX,steamcommunity.com,nanoPort
+- DOMAIN-SUFFIX,symauth.com,nanoPort
+- DOMAIN-SUFFIX,symcb.com,nanoPort
+- DOMAIN-SUFFIX,symcd.com,nanoPort
+- DOMAIN-SUFFIX,tapbots.com,nanoPort
+- DOMAIN-SUFFIX,tapbots.net,nanoPort
+- DOMAIN-SUFFIX,tdesktop.com,nanoPort
+- DOMAIN-SUFFIX,techcrunch.com,nanoPort
+- DOMAIN-SUFFIX,techsmith.com,nanoPort
+- DOMAIN-SUFFIX,thepiratebay.org,nanoPort
+- DOMAIN-SUFFIX,theverge.com,nanoPort
+- DOMAIN-SUFFIX,time.com,nanoPort
+- DOMAIN-SUFFIX,timeinc.net,nanoPort
+- DOMAIN-SUFFIX,tiny.cc,nanoPort
+- DOMAIN-SUFFIX,tinypic.com,nanoPort
+- DOMAIN-SUFFIX,tmblr.co,nanoPort
+- DOMAIN-SUFFIX,todoist.com,nanoPort
+- DOMAIN-SUFFIX,trello.com,nanoPort
+- DOMAIN-SUFFIX,trustasiassl.com,nanoPort
+- DOMAIN-SUFFIX,tumblr.co,nanoPort
+- DOMAIN-SUFFIX,tumblr.com,nanoPort
+- DOMAIN-SUFFIX,tweetdeck.com,nanoPort
+- DOMAIN-SUFFIX,tweetmarker.net,nanoPort
+- DOMAIN-SUFFIX,twitch.tv,nanoPort
+- DOMAIN-SUFFIX,txmblr.com,nanoPort
+- DOMAIN-SUFFIX,typekit.net,nanoPort
+- DOMAIN-SUFFIX,ubertags.com,nanoPort
+- DOMAIN-SUFFIX,ublock.org,nanoPort
+- DOMAIN-SUFFIX,ubnt.com,nanoPort
+- DOMAIN-SUFFIX,ulyssesapp.com,nanoPort
+- DOMAIN-SUFFIX,urchin.com,nanoPort
+- DOMAIN-SUFFIX,usertrust.com,nanoPort
+- DOMAIN-SUFFIX,v.gd,nanoPort
+- DOMAIN-SUFFIX,v2ex.com,nanoPort
+- DOMAIN-SUFFIX,vimeo.com,nanoPort
+- DOMAIN-SUFFIX,vimeocdn.com,nanoPort
+- DOMAIN-SUFFIX,vine.co,nanoPort
+- DOMAIN-SUFFIX,vivaldi.com,nanoPort
+- DOMAIN-SUFFIX,vox-cdn.com,nanoPort
+- DOMAIN-SUFFIX,vsco.co,nanoPort
+- DOMAIN-SUFFIX,vultr.com,nanoPort
+- DOMAIN-SUFFIX,w.org,nanoPort
+- DOMAIN-SUFFIX,w3schools.com,nanoPort
+- DOMAIN-SUFFIX,webtype.com,nanoPort
+- DOMAIN-SUFFIX,wikiwand.com,nanoPort
+- DOMAIN-SUFFIX,wikileaks.org,nanoPort
+- DOMAIN-SUFFIX,wikimedia.org,nanoPort
+- DOMAIN-SUFFIX,wikipedia.com,nanoPort
+- DOMAIN-SUFFIX,wikipedia.org,nanoPort
+- DOMAIN-SUFFIX,windows.com,nanoPort
+- DOMAIN-SUFFIX,windows.net,nanoPort
+- DOMAIN-SUFFIX,wire.com,nanoPort
+- DOMAIN-SUFFIX,wordpress.com,nanoPort
+- DOMAIN-SUFFIX,workflowy.com,nanoPort
+- DOMAIN-SUFFIX,wp.com,nanoPort
+- DOMAIN-SUFFIX,wsj.com,nanoPort
+- DOMAIN-SUFFIX,wsj.net,nanoPort
+- DOMAIN-SUFFIX,xda-developers.com,nanoPort
+- DOMAIN-SUFFIX,xeeno.com,nanoPort
+- DOMAIN-SUFFIX,xiti.com,nanoPort
+- DOMAIN-SUFFIX,yahoo.com,nanoPort
+- DOMAIN-SUFFIX,yimg.com,nanoPort
+- DOMAIN-SUFFIX,ying.com,nanoPort
+- DOMAIN-SUFFIX,yoyo.org,nanoPort
+- DOMAIN-SUFFIX,ytimg.com,nanoPort
+- DOMAIN-SUFFIX,telegra.ph,nanoPort
+- DOMAIN-SUFFIX,telegram.org,nanoPort
+- IP-CIDR,91.108.4.0/22,nanoPort,no-resolve
+- IP-CIDR,91.108.8.0/21,nanoPort,no-resolve
+- IP-CIDR,91.108.16.0/22,nanoPort,no-resolve
+- IP-CIDR,91.108.56.0/22,nanoPort,no-resolve
+- IP-CIDR,149.154.160.0/20,nanoPort,no-resolve
+- IP-CIDR6,2001:67c:4e8::/48,nanoPort,no-resolve
+- IP-CIDR6,2001:b28:f23d::/48,nanoPort,no-resolve
+- IP-CIDR6,2001:b28:f23f::/48,nanoPort,no-resolve
+- IP-CIDR,120.232.181.162/32,nanoPort,no-resolve
+- IP-CIDR,120.241.147.226/32,nanoPort,no-resolve
+- IP-CIDR,120.253.253.226/32,nanoPort,no-resolve
+- IP-CIDR,120.253.255.162/32,nanoPort,no-resolve
+- IP-CIDR,120.253.255.34/32,nanoPort,no-resolve
+- IP-CIDR,120.253.255.98/32,nanoPort,no-resolve
+- IP-CIDR,180.163.150.162/32,nanoPort,no-resolve
+- IP-CIDR,180.163.150.34/32,nanoPort,no-resolve
+- IP-CIDR,180.163.151.162/32,nanoPort,no-resolve
+- IP-CIDR,180.163.151.34/32,nanoPort,no-resolve
+- IP-CIDR,203.208.39.0/24,nanoPort,no-resolve
+- IP-CIDR,203.208.40.0/24,nanoPort,no-resolve
+- IP-CIDR,203.208.41.0/24,nanoPort,no-resolve
+- IP-CIDR,203.208.43.0/24,nanoPort,no-resolve
+- IP-CIDR,203.208.50.0/24,nanoPort,no-resolve
+- IP-CIDR,220.181.174.162/32,nanoPort,no-resolve
+- IP-CIDR,220.181.174.226/32,nanoPort,no-resolve
+- IP-CIDR,220.181.174.34/32,nanoPort,no-resolve
+- IP-CIDR,127.0.0.0/8,DIRECT
+- IP-CIDR,172.16.0.0/12,DIRECT
+- IP-CIDR,192.168.0.0/16,DIRECT
+- IP-CIDR,10.0.0.0/8,DIRECT
+- IP-CIDR,17.0.0.0/8,DIRECT
+- IP-CIDR,100.64.0.0/10,DIRECT
+- IP-CIDR,224.0.0.0/4,DIRECT
+- IP-CIDR6,fe80::/10,DIRECT
+- DOMAIN-SUFFIX,cn,DIRECT
+- DOMAIN-KEYWORD,-cn,DIRECT
+- GEOSITE,cn,DIRECT
+- GEOIP,CN,DIRECT
+- MATCH,nanoPort
+secret: 'REDACTED'
+redir-port: 7892
+tproxy-port: 7895
+port: 7890
+socks-port: 7891
+bind-address: "*"
+external-ui: "/usr/share/openclash/ui"
+external-ui-name: metacubexd
+external-ui-url: https://codeload.github.com/MetaCubeX/metacubexd/zip/refs/heads/gh-pages
+keep-alive-interval: 15
+keep-alive-idle: 600
+ipv6: false
+experimental:
+  quic-go-disable-gso: true
+geox-url:
+  mmdb: https://testingcf.jsdelivr.net/gh/alecthw/mmdb_china_ip_list@release/lite/Country.mmdb
+  geoip: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geoip.dat
+  geosite: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat
+  asn: https://testingcf.jsdelivr.net/gh/xishang0128/geoip@release/GeoLite2-ASN.mmdb
+tun:
+  enable: true
+  stack: mips
+  device: utun
+  dns-hijack:
+  - 127.0.0.1:53
+  endpoint-independent-nat: true
+  auto-route: false
+  auto-detect-interface: false
+  auto-redirect: false
+  strict-route: false
+  disable-icmp-forwarding: false
+  gso: true
+profile:
+  store-selected: true
+  store-fake-ip: true
+ntp:
+  enable: true
+  server: time.apple.com
+  port: 123
+  interval: 30
+  write-to-system: true
+authentication:
+- Clash:J5DzsFfM
+hosts:
+  openwrt.lan: lan
+  immortalwrt.lan: lan
+  lede.lan: lan
+  router.lan: lan
+  Kwrt.lan: lan
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    TLS:
+      ports:
+      - 443
+      - 8443
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+      override-destination: false
+tcp-concurrent: true

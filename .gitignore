@@ -1,0 +1,14 @@
+# build outputs and local tooling
+build/
+src/**/bin/
+src/**/obj/
+*.user
+
+# third-party checkout metadata
+vendor/OpenClash/.git/
+
+# IDE / local notes
+.workbuddy/
+.vs/
+.idea/
+*.swp

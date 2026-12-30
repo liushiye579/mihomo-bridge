@@ -1,0 +1,24 @@
+{
+	"admin/services/mihomo-bridge": {
+		"title": "Mihomo Bridge",
+		"order": 55,
+		"action": {
+			"type": "view",
+			"path": "mihomo-bridge/config"
+		},
+		"depends": {
+			"acl": [ "luci-app-mihomo-bridge" ]
+		}
+	},
+	"admin/services/mihomo-bridge/status": {
+		"title": "运行状态",
+		"order": 20,
+		"action": {
+			"type": "view",
+			"path": "mihomo-bridge/status"
+		},
+		"depends": {
+			"acl": [ "luci-app-mihomo-bridge" ]
+		}
+	}
+}

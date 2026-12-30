@@ -1,0 +1,17 @@
+{
+	"luci-app-mihomo-bridge": {
+		"description": "Edit MihomoBridge UCI and view its status",
+		"read": {
+			"uci": [ "mihomo_bridge" ],
+			"file": {
+				"/var/run/mihomo_bridge/status.json": [ "read" ]
+			}
+		},
+		"write": {
+			"uci": [ "mihomo_bridge" ],
+			"file": {
+				"/var/run/mihomo_bridge/trigger": [ "write" ]
+			}
+		}
+	}
+}

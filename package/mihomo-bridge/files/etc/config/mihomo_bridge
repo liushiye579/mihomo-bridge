@@ -1,0 +1,174 @@
+config global 'global'
+	option enabled '1'
+	option interval_minutes '30'
+	option dns_mode 'fake-ip'
+	option api_port '9090'
+	option api_host '127.0.0.1'
+	option target_dir '/etc/openclash'
+	option state_file '/var/run/mihomo_bridge/status.json'
+	option fingerprint_file '/var/run/mihomo_bridge/last_fingerprint'
+	option validate_cmd '/etc/openclash/clash'
+	option max_backoff_minutes '30'
+
+# Ordered YAML rule operations.
+# action: replace | delete | insert | insert_before | insert_before_if_absent | append
+# match / except: regular expressions against the full rule line
+# value: rule line to insert or replace with (without leading "- ")
+# condition: optional, "geosite_dat_exists"
+config rule_op
+	option order '5'
+	option action 'replace'
+	option match '^DOMAIN,sub\.example\.com,DIRECT$'
+	option value 'DOMAIN,sub.example.com,nanoPort'
+
+config rule_op
+	option order '10'
+	option action 'replace'
+	option match '^DOMAIN-SUFFIX,microsoft.com,DIRECT$'
+	option value 'DOMAIN-SUFFIX,microsoft.com,nanoPort'
+
+config rule_op
+	option order '11'
+	option action 'replace'
+	option match '^DOMAIN-SUFFIX,microsoftonline.com,DIRECT$'
+	option value 'DOMAIN-SUFFIX,microsoftonline.com,nanoPort'
+
+config rule_op
+	option order '12'
+	option action 'replace'
+	option match '^DOMAIN-SUFFIX,office.com,DIRECT$'
+	option value 'DOMAIN-SUFFIX,office.com,nanoPort'
+
+config rule_op
+	option order '13'
+	option action 'replace'
+	option match '^DOMAIN-SUFFIX,office365.com,DIRECT$'
+	option value 'DOMAIN-SUFFIX,office365.com,nanoPort'
+
+config rule_op
+	option order '14'
+	option action 'replace'
+	option match '^DOMAIN-KEYWORD,officecdn,DIRECT$'
+	option value 'DOMAIN-KEYWORD,officecdn,nanoPort'
+
+config rule_op
+	option order '20'
+	option action 'delete'
+	option match '^DOMAIN(-SUFFIX|-KEYWORD|-REGEX)?,[^,]*,DIRECT$'
+	option except 'sub\.example\.com|^DOMAIN-SUFFIX,cn,DIRECT$|^DOMAIN-KEYWORD,-cn,DIRECT$'
+
+config rule_op
+	option order '30'
+	option action 'insert_before_if_absent'
+	option match '^GEOIP,CN,DIRECT$'
+	option value 'GEOSITE,cn,DIRECT'
+	option condition 'geosite_dat_exists'
+
+# Typed parameter overrides. path supports dotted keys and [key=value] filters.
+# action: set | delete | merge_list
+# type: bool | int | string | string_list
+# Root-level delete params (single key, e.g. sniffer) run before the rest regardless of order.
+config param
+	option name 'sniffer_reset'
+	option path 'sniffer'
+	option action 'delete'
+
+config param
+	option name 'sniffer_enable'
+	option path 'sniffer.enable'
+	option action 'set'
+	option type 'bool'
+	option value 'true'
+
+config param
+	option name 'sniffer_force_dns_mapping'
+	option path 'sniffer.force-dns-mapping'
+	option action 'set'
+	option type 'bool'
+	option value 'true'
+
+config param
+	option name 'sniffer_parse_pure_ip'
+	option path 'sniffer.parse-pure-ip'
+	option action 'set'
+	option type 'bool'
+	option value 'true'
+
+config param
+	option name 'sniffer_override_destination'
+	option path 'sniffer.override-destination'
+	option action 'set'
+	option type 'bool'
+	option value 'false'
+
+config param
+	option name 'sniffer_tls_ports'
+	option path 'sniffer.sniff.TLS.ports'
+	option action 'set'
+	option type 'int_list'
+	option value '443,8443'
+
+config param
+	option name 'sniffer_http_ports'
+	option path 'sniffer.sniff.HTTP.ports'
+	option action 'set'
+	option type 'string_list'
+	option value '80,8080-8880'
+
+config param
+	option name 'sniffer_http_override_destination'
+	option path 'sniffer.sniff.HTTP.override-destination'
+	option action 'set'
+	option type 'bool'
+	option value 'false'
+
+config param
+	option name 'tcp_concurrent'
+	option path 'tcp-concurrent'
+	option action 'set'
+	option type 'bool'
+	option value 'true'
+
+config param
+	option name 'store_fake_ip'
+	option path 'profile.store-fake-ip'
+	option action 'set'
+	option type 'bool'
+	option value 'true'
+
+config param
+	option name 'urltest_interval'
+	option path 'proxy-groups[type=url-test].interval'
+	option action 'set'
+	option type 'int'
+	option value '300'
+
+config param
+	option name 'urltest_tolerance'
+	option path 'proxy-groups[type=url-test].tolerance'
+	option action 'set'
+	option type 'int'
+	option value '100'
+
+config param
+	option name 'dns_remove_fallback'
+	option path 'dns.fallback'
+	option action 'delete'
+
+config param
+	option name 'dns_remove_fallback_filter'
+	option path 'dns.fallback-filter'
+	option action 'delete'
+
+config param
+	option name 'dns_nameserver'
+	option path 'dns.nameserver'
+	option action 'set'
+	option type 'string_list'
+	option value 'https://doh.pub/dns-query,https://dns.alidns.com/dns-query,223.5.5.5,119.29.29.29'
+
+config dns 'dns'
+	option enhanced_mode 'fake-ip'
+	option remove_fake_ip_fields_in_redir_host '1'
+	option remove_19818_reject_in_redir_host '1'
+	option ensure_sniffer_in_redir_host '1'

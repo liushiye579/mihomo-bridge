@@ -1,0 +1,345 @@
+diff --git a/luci-app-openclash/Makefile b/luci-app-openclash/Makefile
+index 330ebbd..015c974 100644
+--- a/luci-app-openclash/Makefile
++++ b/luci-app-openclash/Makefile
+@@ -1,7 +1,7 @@
+ include $(TOPDIR)/rules.mk
+ 
+ PKG_NAME:=luci-app-openclash
+-PKG_VERSION:=0.48.002
++PKG_VERSION:=0.48.002-clean1
+ PKG_MAINTAINER:=vernesong <https://github.com/vernesong/OpenClash>
+ 
+ PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)
+diff --git a/luci-app-openclash/luasrc/controller/openclash.lua b/luci-app-openclash/luasrc/controller/openclash.lua
+index f04546b..148bfce 100644
+--- a/luci-app-openclash/luasrc/controller/openclash.lua
++++ b/luci-app-openclash/luasrc/controller/openclash.lua
+@@ -379,6 +379,17 @@ local function opcv()
+ 	end
+ end
+ 
++local function bridgecv()
++	local v = fs.readfile("/usr/share/mihomo-bridge/version")
++	if v then
++		v = v:gsub("%s+", "")
++	end
++	if v and v ~= "" then
++		return "v" .. v
++	end
++	return "0"
++end
++
+ local function oplv()
+ 	local oplv = ""
+ 
+@@ -1642,12 +1653,20 @@ end
+ 
+ function action_switch_mode()
+ 	local switch_mode = fs.uci_get_config("config", "operation_mode")
++	local new_mode
+ 	if switch_mode == "redir-host" then
+-		uci:set("openclash", "config", "operation_mode", "fake-ip")
+-		uci:commit("openclash")
++		new_mode = "fake-ip"
+ 	else
+-		uci:set("openclash", "config", "operation_mode", "redir-host")
+-		uci:commit("openclash")
++		new_mode = "redir-host"
++	end
++	uci:set("openclash", "config", "operation_mode", new_mode)
++	uci:commit("openclash")
++	-- [mihomo-bridge clean] Mirror the DNS mode into mihomo_bridge UCI so both
++	-- pages show the same state (the bridge also follows OpenClash at runtime).
++	if fs.access("/etc/config/mihomo_bridge") then
++		uci:set("mihomo_bridge", "global", "dns_mode", new_mode)
++		uci:set("mihomo_bridge", "dns", "enhanced_mode", new_mode)
++		uci:commit("mihomo_bridge")
+ 	end
+ 	HTTP.prepare_content("application/json")
+ 	HTTP.write_json({
+@@ -1994,6 +2013,7 @@ function action_update()
+ 		pkg_type = fs.pkg_type(),
+ 		coremetacv = coremetacv(),
+ 		opcv = opcv(),
++		bridgecv = bridgecv(),
+ 		github_address_mod = fs.uci_get_config("config", "github_address_mod") or "0",
+ 		cdn_list = fs.cdn_list();
+ 	})
+diff --git a/luci-app-openclash/luasrc/view/openclash/status.htm b/luci-app-openclash/luasrc/view/openclash/status.htm
+index a49286c..5f4fe7f 100644
+--- a/luci-app-openclash/luasrc/view/openclash/status.htm
++++ b/luci-app-openclash/luasrc/view/openclash/status.htm
+@@ -33,6 +33,10 @@
+                                             <svg width="12" height="12"><use href="#oc-icon-cpu"/></svg>
+                                             <span class="version-text" id="core-version-text">-</span>
+                                         </div>
++                                        <a class="version-display oc-hidden" id="bridge-version-display" href="<%=luci.dispatcher.build_url("admin", "services", "mihomo-bridge")%>" title="<%:Mihomo Bridge version%>">
++                                            <svg width="12" height="12"><use href="#oc-icon-overwrite"/></svg>
++                                            <span class="version-text" id="bridge-version-text">-</span>
++                                        </a>
+                                     </div>
+                                 </div>
+                                 <div class="core-main-controls">
+@@ -62,6 +66,10 @@
+                                         <svg id="moon-icon" width="14" height="14" class="oc-hidden"><title><%:Dark Mode%></title><use href="#oc-icon-moon"/></svg>
+                                         <svg id="auto-icon" width="14" height="14" class="oc-hidden"><title><%:Auto Mode%></title><use href="#oc-icon-auto-theme"/></svg>
+                                     </button>
++                                    <button type="button" class="icon-btn action-btn" id="go_bridge" title="<%:Mihomo Bridge Settings%>" onclick="return openBridgeSettings()">
++                                        <svg width="14" height="14"><use href="#oc-icon-overwrite"/></svg>
++                                        <span class="btn-text"><%:Mihomo Bridge%></span>
++                                    </button>
+                                     <button type="button" class="icon-btn action-btn" id="go_wiki" title="<%:Wiki%>" onclick="return wikipage()"><svg width="14" height="14"><use href="#oc-icon-wiki"/></svg></button>
+                                     <button type="button" class="icon-btn action-btn" id="go_tutorials" title="<%:Tutorials%>" onclick="return gitbookpage()"><svg width="14" height="14"><use href="#oc-icon-book"/></svg></button>
+                                     <button type="button" class="icon-btn action-btn" id="go_star" title="<%:Star%>" onclick="return homepage()"><svg width="14" height="14"><use href="#oc-icon-star"/></svg></button>
+@@ -102,6 +110,9 @@
+                                             <label for="mix" class="cbi-button-option"><%:Mix%></label>
+                                         </div>
+                                     </div>
++                                    <div class="card-controls" style="margin-top:8px;">
++                                        <button type="button" class="btn cbi-button cbi-button-action oc-switch-mode-btn" id="dns_mode_switch_btn" onclick="return switch_dns_mode_btn(event)"><%:Switch page to Redir-Host mode%></button>
++                                    </div>
+                                 </div>
+                             </div>
+                             <div class="sub-card">
+diff --git a/luci-app-openclash/po/zh-cn/openclash.zh-cn.po b/luci-app-openclash/po/zh-cn/openclash.zh-cn.po
+index be53f66..ba3d43d 100644
+--- a/luci-app-openclash/po/zh-cn/openclash.zh-cn.po
++++ b/luci-app-openclash/po/zh-cn/openclash.zh-cn.po
+@@ -5437,3 +5437,12 @@ msgstr "恢复默认配置"
+ 
+ msgid "Start Test"
+ msgstr "开始测试"
++
++msgid "Mihomo Bridge"
++msgstr "Mihomo Bridge"
++
++msgid "Mihomo Bridge version"
++msgstr "Mihomo Bridge 版本"
++
++msgid "Mihomo Bridge Settings"
++msgstr "Mihomo Bridge 规则设置"
+diff --git a/luci-app-openclash/root/etc/init.d/openclash b/luci-app-openclash/root/etc/init.d/openclash
+index 7bc7e75..d247767 100644
+--- a/luci-app-openclash/root/etc/init.d/openclash
++++ b/luci-app-openclash/root/etc/init.d/openclash
+@@ -73,9 +73,8 @@ cron_append()
+ add_cron()
+ {
+    [ "$(tail -n1 /etc/crontabs/root | wc -l)" -eq 0 ] && [ -n "$(cat /etc/crontabs/root 2>/dev/null)" ] && echo >> /etc/crontabs/root
+-   [ -z "$(grep "openclash.sh" "$CRON_FILE" 2>/dev/null)" ] && {
+-      [ "$(uci_get_config "auto_update")" -eq 1 ] && [ "$(uci_get_config "config_auto_update_mode")" -ne 1 ] && echo "0 $(uci_get_config "auto_update_time" || 1) * * $(uci_get_config "config_update_week_time" || 0) /usr/share/openclash/openclash.sh #openclash-cron-task" >> $CRON_FILE
+-   }
++   # [mihomo-bridge clean] Subscription auto-update disabled: MihomoBridge owns subscription polling.
++   # (upstream: 0 <auto_update_time> * * <weekday> /usr/share/openclash/openclash.sh #openclash-cron-task)
+    [ -z "$(grep "openclash_geo.sh" "$CRON_FILE" 2>/dev/null)" ] && {
+       [ "$(uci_get_config "geo_auto_update")" -eq 1 ] && echo "0 $(uci_get_config "geo_update_day_time" || 1) * * $(uci_get_config "geo_update_week_time" || 0) /usr/share/openclash/openclash_geo.sh ipdb #openclash-cron-task" >> $CRON_FILE
+       [ "$(uci_get_config "geosite_auto_update")" -eq 1 ] && echo "0 $(uci_get_config "geosite_update_day_time" || 1) * * $(uci_get_config "geosite_update_week_time" || 0) /usr/share/openclash/openclash_geo.sh geosite #openclash-cron-task" >> $CRON_FILE
+@@ -85,12 +84,13 @@ add_cron()
+    [ -z "$(grep "openclash_chnroute.sh" "$CRON_FILE" 2>/dev/null)" ] && {
+       [ "$(uci_get_config "chnr_auto_update")" -eq 1 ] && echo "0 $(uci_get_config "chnr_update_day_time" || 1) * * $(uci_get_config "chnr_update_week_time" || 0) /usr/share/openclash/openclash_chnroute.sh #openclash-cron-task" >> $CRON_FILE
+    }
+-   [ -z "$(grep -E "dispatch_restart #openclash-cron-task|/etc/init.d/openclash restart #openclash-cron-task" "$CRON_FILE" 2>/dev/null)" ] && {
+-      [ "$(uci_get_config "auto_restart")" -eq 1 ] && echo "0 $(uci_get_config "auto_restart_day_time" || 1) * * $(uci_get_config "auto_restart_week_time" || 0) /etc/init.d/openclash restart #openclash-cron-task" >> $CRON_FILE
+-   }
++   # [mihomo-bridge clean] Auto-restart cron disabled: OpenClash must not restart on its own.
++   # (upstream: 0 <auto_restart_day_time> * * <weekday> /etc/init.d/openclash restart #openclash-cron-task)
+ 
+    config_load "openclash"
+-   config_foreach add_overwrite_cron "config_overwrite"
++   # [mihomo-bridge clean] Config-overwrite download cron disabled: it may restart OpenClash and
++   # overwrite the final config written by MihomoBridge.
++   # config_foreach add_overwrite_cron "config_overwrite"
+ 
+    crontab $CRON_FILE
+ }
+@@ -3846,14 +3846,16 @@ start_service()
+             rm -rf /tmp/yaml_openclash_override_parts
+          fi
+ 
+-         if [ -f "/etc/openclash/custom/openclash_custom_overwrite.sh" ]; then
+-            chmod +x /etc/openclash/custom/openclash_custom_overwrite.sh
+-            /etc/openclash/custom/openclash_custom_overwrite.sh "$TMP_CONFIG_FILE"
+-            if [ -f "/tmp/yaml_openclash_custom_calls" ]; then
+-               ruby -ryaml -rYAML -I "/usr/share/openclash" -E UTF-8 -e 'YAML.overwrite_run_custom(ARGV[0])' "/tmp/yaml_openclash_custom_calls" >> $LOG_FILE 2>&1
+-               rm -f /tmp/yaml_openclash_custom_calls
+-            fi
+-         fi
++         # [mihomo-bridge clean] Custom overwrite script disabled: injection rules live in the
++         # independent mihomo_bridge UCI config and are applied by /usr/bin/mihomo-bridge.
++         # if [ -f "/etc/openclash/custom/openclash_custom_overwrite.sh" ]; then
++         #    chmod +x /etc/openclash/custom/openclash_custom_overwrite.sh
++         #    /etc/openclash/custom/openclash_custom_overwrite.sh "$TMP_CONFIG_FILE"
++         #    if [ -f "/tmp/yaml_openclash_custom_calls" ]; then
++         #       ruby -ryaml -rYAML -I "/usr/share/openclash" -E UTF-8 -e 'YAML.overwrite_run_custom(ARGV[0])' "/tmp/yaml_openclash_custom_calls" >> $LOG_FILE 2>&1
++         #       rm -f /tmp/yaml_openclash_custom_calls
++         #    fi
++         # fi
+ 
+          #provider path
+          ruby -ryaml -rYAML -I "/usr/share/openclash" -E UTF-8 -e "
+@@ -3903,6 +3905,20 @@ start_service()
+       fi
+ 
+       rm -rf /tmp/yaml_*
++
++      # [mihomo-bridge clean] OpenClash rebuilds the final config on start, which drops the
++      # injections applied by MihomoBridge. Ask MihomoBridge to re-apply them right after
++      # startup; the bridge retries the reload for a few seconds while the API comes up.
++      if [ -x /usr/bin/mihomo-bridge ]; then
++         (
++            sleep 2
++            MB_STATE=$(uci -q get mihomo_bridge.@global[0].state_file 2>/dev/null)
++            [ -z "$MB_STATE" ] && MB_STATE="/var/run/mihomo_bridge/status.json"
++            MB_DIR=$(dirname "$MB_STATE")
++            mkdir -p "$MB_DIR" 2>/dev/null
++            date +%s%N > "$MB_DIR/trigger" 2>/dev/null
++         ) &
++      fi
+    }
+ 
+    echo "OpenClash Already Start!"
+diff --git a/luci-app-openclash/root/usr/share/openclash/openclash_watchdog.sh b/luci-app-openclash/root/usr/share/openclash/openclash_watchdog.sh
+index 0557297..dd4b595 100644
+--- a/luci-app-openclash/root/usr/share/openclash/openclash_watchdog.sh
++++ b/luci-app-openclash/root/usr/share/openclash/openclash_watchdog.sh
+@@ -199,7 +199,8 @@ do
+    router_self_proxy=$(uci_get_config "router_self_proxy" || echo 1)
+    skip_proxy_address=$(uci_get_config "skip_proxy_address" || echo 0)
+ 
+-   cfg_update=$(uci_get_config "auto_update")
++   # [mihomo-bridge clean] Subscription auto-update disabled: MihomoBridge owns subscription polling.
++   cfg_update=0
+    cfg_update_mode=$(uci_get_config "config_auto_update_mode")
+    cfg_update_interval=$(uci_get_config "config_update_interval" || echo 60)
+    stream_auto_select=$(uci_get_config "stream_auto_select" || echo 0)
+diff --git a/luci-app-openclash/root/www/luci-static/resources/openclash/css/oc-client.css b/luci-app-openclash/root/www/luci-static/resources/openclash/css/oc-client.css
+index cebf015..db3b025 100644
+--- a/luci-app-openclash/root/www/luci-static/resources/openclash/css/oc-client.css
++++ b/luci-app-openclash/root/www/luci-static/resources/openclash/css/oc-client.css
+@@ -396,13 +396,57 @@ html[data-darkmode="true"] .oc .config-select:focus {
+ 
+ .oc .mode-row .sub-card:first-child .card-content {
+     display: flex;
+-    flex-direction: row;
++    flex-direction: column;
+     justify-content: flex-start;
+-    align-items: center;
++    align-items: stretch;
+     gap: var(--content-gap);
+     flex: 1;
+ }
+ 
++/* Running Mode: three mode options share one full row, the DNS switch button
++   keeps a row of its own (it used to sit beside the options and squeeze them) */
++.oc .mode-row .sub-card:first-child .card-controls {
++    width: 100%;
++    min-width: 0;
++}
++
++.oc .mode-row .sub-card:first-child #radio-ru-mode {
++    display: flex;
++    width: 100%;
++    flex-wrap: nowrap;
++}
++
++.oc .mode-row .sub-card:first-child #radio-ru-mode .cbi-button-option {
++    flex: 1 1 0;
++    min-width: 0;
++    white-space: nowrap;
++    overflow-wrap: normal;
++}
++
++.oc .mode-row .sub-card:first-child .oc-switch-mode-btn {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    width: 100%;
++    max-width: none;
++    padding: 10px 16px;
++    border: 1px solid var(--primary-color) !important;
++    border-radius: var(--radius-sm, 6px);
++    background: var(--primary-color, #3b82f6) !important;
++    color: var(--text-on-primary, #ffffff) !important;
++    font-size: 13px;
++    font-weight: 500;
++    line-height: 1.35;
++    white-space: normal;
++    box-sizing: border-box;
++    cursor: pointer;
++    transition: all var(--transition-fast);
++}
++
++.oc .mode-row .sub-card:first-child .oc-switch-mode-btn:hover:not(:disabled) {
++    opacity: 0.9;
++}
++
+ /* Running Mode: DNS enhanced-mode toggle pill (Fake-IP / Redir-Host), aligned with the title in stats-card-header */
+ .oc .mode-row .sub-card:first-child .mode-pill {
+     display: inline-flex;
+@@ -3590,7 +3634,7 @@ html[data-darkmode="true"] .oc .oix-announcement::before {
+     .oc .config-subscription-info { margin-left: 0; justify-content: center; }
+     .oc .subscription-info-header { gap: 6px; }
+     .oc .file-info { gap: 4px; font-size: 8px; }
+-    .oc .mode-row .sub-card:first-child .card-content { flex-direction: row; gap: 8px; }
++    .oc .mode-row .sub-card:first-child .card-content { flex-direction: column; gap: 8px; }
+     .oc .mode-pill .mode-pill-opt { padding: 2px 6px; font-size: 9px; }
+     .oc .card-row:nth-child(1), .oc .card-row:nth-child(2),
+         .oc .card-row:nth-child(3), .oc .card-row:nth-child(4) { min-height: auto; }
+diff --git a/luci-app-openclash/root/www/luci-static/resources/openclash/js/status.js b/luci-app-openclash/root/www/luci-static/resources/openclash/js/status.js
+index 1b98a46..2ed0582 100644
+--- a/luci-app-openclash/root/www/luci-static/resources/openclash/js/status.js
++++ b/luci-app-openclash/root/www/luci-static/resources/openclash/js/status.js
+@@ -107,7 +107,10 @@ var ocLang = window.ocLang || '';
+         core_version_display: document.getElementById('core-version-display'),
+         core_version_text: document.getElementById('core-version-text'),
+         plugin_version_display: document.getElementById('plugin-version-display'),
+-        plugin_version_text: document.getElementById('plugin-version-text')
++        plugin_version_text: document.getElementById('plugin-version-text'),
++        bridge_version_display: document.getElementById('bridge-version-display'),
++        bridge_version_text: document.getElementById('bridge-version-text'),
++        dns_mode_switch_btn: document.getElementById('dns_mode_switch_btn')
+     };
+ 
+     var getDashboardBaseURL = ocGetDashboardBaseURL;
+@@ -3792,6 +3795,26 @@ var ocLang = window.ocLang || '';
+         if (DOMCache.radio_run_normal) {
+             DOMCache.radio_run_normal.innerHTML = (mode === 'fake-ip') ? '<%:Enhance%>' : '<%:Compat%>';
+         }
++        if (DOMCache.dns_mode_switch_btn) {
++            DOMCache.dns_mode_switch_btn.textContent = (mode === 'redir-host')
++                ? '<%:Switch page to Fake-IP mode%>'
++                : '<%:Switch page to Redir-Host mode%>';
++        }
++    }
++
++    function switch_dns_mode_btn(ev) {
++        if (ev) {
++            ev.preventDefault();
++            ev.stopPropagation();
++        }
++        var target = (currentDnsMode === 'redir-host') ? 'fake-ip' : 'redir-host';
++        switch_dns_mode(target);
++        return false;
++    }
++
++    function openBridgeSettings() {
++        window.location.href = '<%=url("admin", "services", "mihomo-bridge")%>';
++        return false;
+     }
+ 
+     function get_op_mode() {
+@@ -4148,6 +4171,13 @@ var ocLang = window.ocLang || '';
+                     DOMCache.plugin_version_display.classList.add('oc-hidden');
+                     DOMCache.plugin_version_display.title = '';
+                 }
++
++                if (DOMCache.bridge_version_display && status.bridgecv && status.bridgecv !== "0") {
++                    DOMCache.bridge_version_text.textContent = status.bridgecv;
++                    DOMCache.bridge_version_display.classList.remove('oc-hidden');
++                } else if (DOMCache.bridge_version_display) {
++                    DOMCache.bridge_version_display.classList.add('oc-hidden');
++                }
+             }
+             checkLatestVersions();
+         });

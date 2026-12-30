@@ -1,0 +1,25 @@
+#!/bin/sh
+# Build an OpenWrt 25.12 opkg-compatible IPK (gzip-compressed outer tar, not ar).
+set -e
+
+pkg_dir="$1"
+out_file="$2"
+
+if [ ! -f "$pkg_dir/CONTROL/control" ]; then
+    echo "missing $pkg_dir/CONTROL/control" >&2
+    exit 1
+fi
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+(cd "$pkg_dir" && find . -path ./CONTROL -prune -o -type f -print | sed 's|^\./||' | sort | while read -r f; do
+    md5sum "$f"
+done) > "$pkg_dir/CONTROL/md5sums"
+
+printf '2.0\n' > "$tmp/debian-binary"
+tar --owner=0 --group=0 --numeric-owner -czf "$tmp/control.tar.gz" -C "$pkg_dir/CONTROL" .
+tar --owner=0 --group=0 --numeric-owner -czf "$tmp/data.tar.gz" -C "$pkg_dir" --exclude=./CONTROL --exclude=CONTROL .
+tar --owner=0 --group=0 --numeric-owner -czf "$out_file" -C "$tmp" ./debian-binary ./control.tar.gz ./data.tar.gz
+
+echo "built: $out_file"
